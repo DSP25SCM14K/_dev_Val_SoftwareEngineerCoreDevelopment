@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dev Kumar portfolio for modern C++, low-latency Linux systems, lock-free concurrency, market data, and core trading infrastructure."
+    />
+    <title>Dev Kumar | C++ Core Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="core-canvas" aria-hidden="true"></canvas>
+    <div class="page-shell">
+      <header class="topbar" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="Dev Kumar home">
+          <span class="brand-mark">DK</span>
+          <span>
+            <strong>Dev Kumar</strong>
+            <small>Core Development Engineer</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Portfolio sections">
+          <a href="#architecture">Architecture</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#research">Research</a>
+        </nav>
+        <div class="profile-links">
+          <a href="https://github.com/devthedevil" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://leetcode.com/u/dev_kumar_dklv/" target="_blank" rel="noreferrer">LeetCode</a>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero section-band">
+          <div class="hero-grid">
+            <div class="hero-copy reveal">
+              <p class="eyebrow">Modern C++ | Linux internals | Low-latency systems</p>
+              <h1>Core engines built for deterministic speed.</h1>
+              <p class="hero-lede">
+                I build C++ systems where packet flow, memory layout, concurrency, CPU placement, and failure handling
+                are engineered together for microsecond-scale decisions.
+              </p>
+              <p class="dynamic-line" aria-live="polite">
+                Hot-path signal:
+                <span id="rotating-signal">8M+ messages per second through the core</span>
+              </p>
+              <div class="hero-actions" aria-label="Primary actions">
+                <a class="button primary" href="#projects">View Projects</a>
+                <a class="button secondary" href="#architecture">Trace The Core</a>
+              </div>
+            </div>
+
+            <div class="hero-visual reveal">
+              <div class="image-stage" data-tilt-card>
+                <img
+                  src="assets/core-engine-hero.png"
+                  alt="Dark low-latency core engine dashboard with packet lanes, CPU topology, order-book processing, execution paths, and performance traces"
+                />
+                <div class="scan-line" aria-hidden="true"></div>
+                <div class="floating-chip chip-top">
+                  <span>Hot path</span>
+                  <strong>cache local</strong>
+                </div>
+                <div class="floating-chip chip-bottom">
+                  <span>Memory</span>
+                  <strong>deterministic</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-strip reveal" aria-label="Career metrics">
+            <article>
+              <strong data-count="8" data-suffix="+">0</strong>
+              <span>years building production systems</span>
+            </article>
+            <article>
+              <strong data-count="8" data-suffix="M+">0</strong>
+              <span>market-data messages per second</span>
+            </article>
+            <article>
+              <strong data-count="70" data-suffix="%">0</strong>
+              <span>latency variance reduction</span>
+            </article>
+            <article>
+              <strong data-count="55" data-suffix="%">0</strong>
+              <span>tick-to-trade latency reduction</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-band architecture" id="architecture">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Packet-to-decision architecture</p>
+            <h2>A core engine is only fast when every stage is accountable</h2>
+            <p>
+              The useful unit of performance is the entire path: packet arrival, decode, state mutation, handoff,
+              strategy decision, risk validation, and execution. Each stage needs a budget and an owner.
+            </p>
+          </div>
+
+          <div class="diagram-panel reveal" aria-label="Low-latency core trading engine architecture diagram">
+            <div class="diagram-rail">
+              <article class="flow-node">
+                <span>01</span>
+                <h3>Exchange Feeds</h3>
+                <p>Receive CME MDP 3.0 and ITCH multicast traffic through bounded Linux network paths.</p>
+              </article>
+              <article class="flow-node">
+                <span>02</span>
+                <h3>Binary Decode</h3>
+                <p>Parse SBE payloads, validate sequences, detect gaps, and keep packet state explicit.</p>
+              </article>
+              <article class="flow-node">
+                <span>03</span>
+                <h3>Order Book</h3>
+                <p>Reconstruct market state with cache-aware structures and deterministic memory ownership.</p>
+              </article>
+              <article class="flow-node">
+                <span>04</span>
+                <h3>Lock-Free Bus</h3>
+                <p>Move normalized updates with zero-copy buffers, CPU affinity, and low-contention handoffs.</p>
+              </article>
+              <article class="flow-node">
+                <span>05</span>
+                <h3>Strategy Core</h3>
+                <p>Feed synchronous algorithms and quant models with ordered, observable market state.</p>
+              </article>
+              <article class="flow-node">
+                <span>06</span>
+                <h3>Risk & Execute</h3>
+                <p>Validate decisions, route orders, and preserve clear failure and recovery behavior.</p>
+              </article>
+              <article class="flow-node terminal-node">
+                <span>07</span>
+                <h3>Profile & Replay</h3>
+                <p>Use perf, GDB, benchmarks, traces, and replay to keep production behavior explainable.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-band craft" aria-label="Engineering craft">
+          <div class="section-heading reveal">
+            <p class="eyebrow">How I build</p>
+            <h2>Performance work should be measurable, legible, and safe to operate</h2>
+          </div>
+          <div class="craft-grid">
+            <article class="craft-card reveal">
+              <div class="icon-pulse" aria-hidden="true"></div>
+              <h3>Measure before tuning</h3>
+              <p>
+                I prefer perf counters, cache-miss data, CPU traces, and repeatable benchmarks over vague latency
+                stories. The bottleneck should have an address.
+              </p>
+            </article>
+            <article class="craft-card reveal">
+              <div class="icon-pulse amber" aria-hidden="true"></div>
+              <h3>Own data movement</h3>
+              <p>
+                Memory layout, allocation, copying, synchronization, and CPU topology are part of the design, not
+                implementation details delegated to chance.
+              </p>
+            </article>
+            <article class="craft-card reveal">
+              <div class="icon-pulse green" aria-hidden="true"></div>
+              <h3>Keep the engine testable</h3>
+              <p>
+                Replays, packet fixtures, deterministic state transitions, and focused interfaces let the team change
+                a fast system without turning it opaque.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-band experience" id="experience">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Experience</p>
+            <h2>Modern C++, Linux systems, trading infrastructure, and hardware-aware optimization</h2>
+          </div>
+
+          <div class="experience-stack">
+            <article class="experience-card reveal">
+              <div class="experience-meta">
+                <span>Mar 2025 - Present</span>
+                <h3>Sprouts AI</h3>
+                <p>Software Engineer (C++ / Core Development) | Chicago, IL</p>
+              </div>
+              <ul>
+                <li>
+                  Designed and implemented low-latency C++17 core engine components on Linux for trading strategy
+                  execution, processing CME MDP 3.0 and ITCH multicast feeds at 8M+ messages/sec through binary parsing,
+                  sequence validation, and order-book reconstruction.
+                </li>
+                <li>
+                  Optimized production hot-path code to reduce latency variance ~70% by applying cache-aware data
+                  structures, lock-free queues, CPU affinity, and zero-copy processing grounded in OS internals and
+                  CPU-architecture knowledge.
+                </li>
+                <li>
+                  Engineered multi-threaded, system-level C++ services using rigorous concurrency design and Linux
+                  networking APIs to normalize and distribute real-time exchange data to strategy, analytics, and risk
+                  systems.
+                </li>
+                <li>
+                  Collaborated with traders and quantitative researchers to architect, build, and test the tools and
+                  infrastructure behind microsecond-scale decisions, delivering observable, production-safe code.
+                </li>
+              </ul>
+            </article>
+
+            <article class="experience-card reveal">
+              <div class="experience-meta">
+                <span>Aug 2023 - Mar 2025</span>
+                <h3>Resilience Inc</h3>
+                <p>Software Engineer (C++ / Low-Latency Systems) | Chicago, IL</p>
+              </div>
+              <ul>
+                <li>
+                  Rewrote complicated Java trading applications into modern C++, eliminating GC pauses and cutting
+                  tick-to-trade latency ~55% by porting hot paths to cache-aware, lock-free C++17 with deterministic
+                  memory management.
+                </li>
+                <li>
+                  Developed and optimized low-latency C++ feed handlers decoding MDP3 and ITCH binary multicast feeds
+                  with sequence validation, packet-loss handling, and real-time order-book updates under high-throughput
+                  load.
+                </li>
+                <li>
+                  Diagnosed performance bottlenecks across CPU, memory, and networking layers using Linux profiling
+                  tools and system-level programming, mapping software behavior to the underlying computer architecture.
+                </li>
+                <li>
+                  Applied strong computer science fundamentals - data structures, algorithms, and concurrency - to
+                  refactor legacy code into clean, testable, multi-threaded, object-oriented components.
+                </li>
+              </ul>
+            </article>
+
+            <article class="experience-card reveal">
+              <div class="experience-meta">
+                <span>Apr 2018 - Aug 2023</span>
+                <h3>Tata Steel</h3>
+                <p>Software Engineer (C++ / Systems & Hardware)</p>
+              </div>
+              <ul>
+                <li>
+                  Built high-throughput C++ analytics systems on Linux processing multicast market data and order-entry
+                  workflows, achieving deterministic response times via multi-threaded scheduling and cache-aware tuning.
+                </li>
+                <li>
+                  Migrated performance-critical Java services into C++ and refactored them with object-oriented design
+                  and strong algorithmic problem-solving, improving throughput and maintainability of production code.
+                </li>
+                <li>
+                  Programmed low-level C++ device drivers integrating hardware with real-time monitoring, demonstrating
+                  operating-systems knowledge and system-level programming.
+                </li>
+                <li>
+                  Led and mentored an engineering team of 10-15+, configuring networking protocols (TCP/IP, OSPF/BGP)
+                  and hardening infrastructure to sustain high uptime.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-band projects" id="projects">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Selected systems and applications</p>
+            <h2>Projects with source links and live demos where available</h2>
+          </div>
+          <div class="project-controls reveal" aria-label="Project filters">
+            <button type="button" class="filter-button active" data-filter="all">All</button>
+            <button type="button" class="filter-button" data-filter="core">Core C++</button>
+            <button type="button" class="filter-button" data-filter="systems">Systems</button>
+            <button type="button" class="filter-button" data-filter="ai">AI</button>
+            <button type="button" class="filter-button" data-filter="apps">Apps</button>
+          </div>
+          <div class="project-grid" id="project-grid">
+            <article class="project-card reveal" data-category="core systems">
+              <p class="project-type">Low-latency core</p>
+              <h3>CME MDP 3.0 Multicast Feed Handler</h3>
+              <p>
+                Production-grade C++ feed handler for UDP multicast, SBE decoding, order-book reconstruction, sequence
+                validation, and TCP gap recovery.
+              </p>
+              <div class="tag-row"><span>C++</span><span>MDP 3.0</span><span>Lock-free</span></div>
+              <div class="project-links"><a href="https://github.com/devthedevil/CME-Multicast-Market-Data-Feed-Handler-C-" target="_blank" rel="noreferrer">Source</a></div>
+            </article>
+
+            <article class="project-card reveal" data-category="core systems">
+              <p class="project-type">Kernel systems</p>
+              <h3>Character Device Driver</h3>
+              <p>
+                Linux kernel-mode character device driver using synchronization primitives for deterministic,
+                low-latency I/O.
+              </p>
+              <div class="tag-row"><span>C</span><span>Linux</span><span>Driver</span></div>
+              <div class="project-links"><a href="https://github.com/devthedevil/Character-Device-Driver" target="_blank" rel="noreferrer">Source</a></div>
+            </article>
+
+            <article class="project-card reveal" data-category="systems">
+              <p class="project-type">Streaming backend</p>
+              <h3>Real-time Stock Market Analysis Pipeline</h3>
+              <p>
+                Kafka-based ingest, processing, and analytics pipeline demonstrating high-throughput event-driven data
+                flow.
+              </p>
+              <div class="tag-row"><span>Kafka</span><span>Python</span><span>Streaming</span></div>
+              <div class="project-links"><a href="https://github.com/devthedevil/Realtime-Stock-Market-Analysis" target="_blank" rel="noreferrer">Source</a></div>
+            </article>
+
+            <article class="project-card reveal" data-category="apps ai">
+              <p class="project-type">Risk intelligence</p>
+              <h3>TradeSentinel</h3>
+              <p>
+                Trading risk and signal platform with deployed dashboards for monitoring, decision support, and
+                portfolio-aware analytics.
+              </p>
+              <div class="tag-row"><span>React</span><span>Analytics</span><span>Risk</span></div>
+              <div class="project-links">
+                <a href="https://github.com/devthedevil/tradesentinel" target="_blank" rel="noreferrer">Source</a>
+                <a href="https://tradesentinel.vercel.app/" target="_blank" rel="noreferrer">Demo</a>
+              </div>
+            </article>
+
+            <article class="project-card reveal" data-category="ai apps">
+              <p class="project-type">LangGraph orchestration</p>
+              <h3>AskMyStore</h3>
+              <p>
+                Store-aware agent workflow coordinating retrieval, tools, and structured answers through a deployed web
+                experience.
+              </p>
+              <div class="tag-row"><span>LangGraph</span><span>RAG</span><span>Agents</span></div>
+              <div class="project-links">
+                <a href="https://github.com/devthedevil/AskMyStore" target="_blank" rel="noreferrer">Source</a>
+                <a href="https://askmystore.vercel.app/" target="_blank" rel="noreferrer">Demo</a>
+              </div>
+            </article>
+
+            <article class="project-card reveal" data-category="ai">
+              <p class="project-type">LLM search</p>
+              <h3>LangChain Chat With Search</h3>
+              <p>Search-augmented chat workflow combining retrieval, model reasoning, tool use, and answer generation.</p>
+              <div class="tag-row"><span>LangChain</span><span>Search</span><span>LLM</span></div>
+              <div class="project-links"><a href="https://github.com/devthedevil/LangChain-Chat-with-Search" target="_blank" rel="noreferrer">Source</a></div>
+            </article>
+
+            <article class="project-card reveal" data-category="ai">
+              <p class="project-type">Agent workflow</p>
+              <h3>AgentFlow</h3>
+              <p>Agent orchestration project for planning, tool routing, and multi-step workflow execution.</p>
+              <div class="tag-row"><span>OpenAI</span><span>Agents</span><span>Workflow</span></div>
+              <div class="project-links"><a href="https://github.com/devthedevil/openAI-Agent-SDK" target="_blank" rel="noreferrer">Source</a></div>
+            </article>
+
+            <article class="project-card reveal" data-category="ai systems">
+              <p class="project-type">Tool protocol</p>
+              <h3>MCP</h3>
+              <p>Model Context Protocol exploration connecting model-driven systems to tools and runtime context.</p>
+              <div class="tag-row"><span>MCP</span><span>Tools</span><span>Runtime</span></div>
+              <div class="project-links"><a href="https://github.com/devthedevil/MCP" target="_blank" rel="noreferrer">Source</a></div>
+            </article>
+
+            <article class="project-card reveal" data-category="systems core">
+              <p class="project-type">Operating systems</p>
+              <h3>EXPOS</h3>
+              <p>Experimental operating system covering process flow, memory, and low-level runtime behavior.</p>
+              <div class="tag-row"><span>OS</span><span>C</span><span>Runtime</span></div>
+              <div class="project-links"><a href="https://github.com/devthedevil/EXPOS" target="_blank" rel="noreferrer">Source</a></div>
+            </article>
+
+            <article class="project-card reveal" data-category="systems core">
+              <p class="project-type">Hardware design</p>
+              <h3>16-Bit RISC Processor</h3>
+              <p>Processor implementation covering datapath design, instruction flow, and compute architecture.</p>
+              <div class="tag-row"><span>Verilog</span><span>RISC</span><span>Hardware</span></div>
+              <div class="project-links"><a href="https://github.com/devthedevil/Hardware-lab" target="_blank" rel="noreferrer">Source</a></div>
+            </article>
+
+            <article class="project-card reveal" data-category="systems apps">
+              <p class="project-type">Cloud deployment</p>
+              <h3>Voting App</h3>
+              <p>Kubernetes deployment project demonstrating service orchestration and operational reliability.</p>
+              <div class="tag-row"><span>Kubernetes</span><span>Docker</span><span>DevOps</span></div>
+              <div class="project-links"><a href="https://github.com/devthedevil/Kubernetes-K8" target="_blank" rel="noreferrer">Source</a></div>
+            </article>
+
+            <article class="project-card reveal" data-category="apps">
+              <p class="project-type">Web application</p>
+              <h3>STRANGERS</h3>
+              <p>React application with a live demo focused on interactive state and user workflows.</p>
+              <div class="tag-row"><span>React</span><span>Frontend</span><span>Vercel</span></div>
+              <div class="project-links">
+                <a href="https://github.com/devthedevil/Strangers" target="_blank" rel="noreferrer">Source</a>
+                <a href="https://strangers-react.vercel.app/" target="_blank" rel="noreferrer">Demo</a>
+              </div>
+            </article>
+
+            <article class="project-card reveal" data-category="apps">
+              <p class="project-type">Hiring workflow</p>
+              <h3>HireLoop</h3>
+              <p>Recruiting workflow project modeling candidate flow, application state, and product actions.</p>
+              <div class="tag-row"><span>Full stack</span><span>Workflow</span><span>Product</span></div>
+              <div class="project-links"><a href="https://github.com/devthedevil/hireloop" target="_blank" rel="noreferrer">Source</a></div>
+            </article>
+
+            <article class="project-card reveal" data-category="apps">
+              <p class="project-type">iOS application</p>
+              <h3>Pitch Perfect</h3>
+              <p>iOS audio app exploring recording, playback, mobile state, and polished user interaction.</p>
+              <div class="tag-row"><span>Swift</span><span>iOS</span><span>Audio</span></div>
+              <div class="project-links"><a href="https://github.com/devthedevil/Pitch_Perfect" target="_blank" rel="noreferrer">Source</a></div>
+            </article>
+
+            <article class="project-card reveal" data-category="apps">
+              <p class="project-type">Android game</p>
+              <h3>TicTacToe Game</h3>
+              <p>Android game project with mobile UI state, game logic, and interactive app behavior.</p>
+              <div class="tag-row"><span>Android</span><span>Game</span><span>Mobile</span></div>
+              <div class="project-links"><a href="https://github.com/devthedevil/TicTacToe-Game" target="_blank" rel="noreferrer">Source</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-band research" id="research">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Research and credentials</p>
+            <h2>Systems depth, applied experimentation, and disciplined engineering practice</h2>
+          </div>
+          <div class="research-grid">
+            <article class="research-card reveal">
+              <h3>IEEE Publication</h3>
+              <p>
+                Comparative study of movie recommendation systems connecting data science, experimentation, and model
+                evaluation.
+              </p>
+              <div class="project-links">
+                <a href="https://ieeexplore.ieee.org/document/10094480" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://github.com/devthedevil/Comparative-Study-of-Movie-Recommendation-System/blob/main/Netflix_Movie.ipynb" target="_blank" rel="noreferrer">Source</a>
+                <a href="https://drive.google.com/file/d/1rayr6Cht6quyLUJOXWOAcBi_rxQp2Ol0/view" target="_blank" rel="noreferrer">Certificate</a>
+              </div>
+            </article>
+            <article class="research-card skill-card reveal">
+              <h3>Core Stack</h3>
+              <div class="skill-cloud" aria-label="Technical skills">
+                <span>C++20</span><span>Linux</span><span>Lock-free</span><span>NUMA</span><span>CPU affinity</span>
+                <span>Zero-copy</span><span>SIMD</span><span>Multicast UDP</span><span>SBE</span><span>ITCH</span>
+                <span>CMake</span><span>GDB</span><span>perf</span><span>Python</span><span>Java</span>
+                <span>Docker</span><span>Kubernetes</span><span>CI/CD</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
